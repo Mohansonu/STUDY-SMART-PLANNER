@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySmart Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">📚</div>
+                    <div>
+                        <div class="logo-text">StudySmart Planner</div>
+                        <div class="tagline">Organize your studies, maximize your potential</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a class="nav-link active" data-tab="home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a class="nav-link" data-tab="calendar"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+                        <li><a class="nav-link" data-tab="resources"><i class="fas fa-book"></i> Resources</a></li>
+                        <li><a class="nav-link" data-tab="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Home Tab -->
+    <section id="home" class="tab-content active">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Achieve Academic Excellence with StudySmart</h1>
+                    <p class="hero-subtitle">Your all-in-one study companion for organizing tasks, tracking progress, and accessing valuable learning resources. Stay on top of your academic goals with our intuitive planner.</p>
+                    <button class="btn" id="get-started-btn">Get Started Today</button>
+                </div>
+                <div class="hero-image">
+                    <svg class="hero-svg" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Student character -->
+                        <circle cx="250" cy="180" r="80" fill="#4f46e5" opacity="0.1"/>
+                        <circle cx="250" cy="120" r="40" fill="#fed7aa"/>
+                        <rect x="210" y="160" width="80" height="100" rx="10" fill="#4f46e5"/>
+                        <!-- Laptop -->
+                        <rect x="170" y="260" width="160" height="100" rx="10" fill="#1e293b"/>
+                        <rect x="180" y="270" width="140" height="70" rx="5" fill="#48bb78"/>
+                        <!-- Books -->
+                        <rect x="340" y="220" width="20" height="120" rx="3" fill="#e53e3e"/>
+                        <rect x="365" y="230" width="20" height="110" rx="3" fill="#3182ce"/>
+                        <rect x="390" y="240" width="20" height="100" rx="3" fill="#d69e2e"/>
+                        <!-- Desk -->
+                        <rect x="100" y="360" width="300" height="20" fill="#a78bfa"/>
+                        <!-- Plant -->
+                        <circle cx="420" cy="340" r="15" fill="#38a169"/>
+                        <rect x="415" y="355" width="10" height="25" fill="#d69e2e"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Features Section -->
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="feature-title">Task Management</h3>
+                    <p class="feature-desc">Organize your assignments, projects, and study sessions with our intuitive task manager.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="feature-title">Smart Calendar</h3>
+                    <p class="feature-desc">Visualize your deadlines and schedule with our interactive calendar and reminder system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Progress Tracking</h3>
+                    <p class="feature-desc">Monitor your study progress with visual charts and statistics to stay motivated.</p>
+                </div>
+            </div>
+            
+            <div class="dashboard">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> Study Progress</h2>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number" id="total-tasks">0</div>
+                            <div class="stat-label">Total Tasks</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completed-tasks">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="pending-tasks">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-clock"></i> Upcoming Deadlines</h2>
+                    <div id="deadlines-list">
+                        <div class="empty-state">
+                            <i class="far fa-calendar"></i>
+                            <p>No upcoming deadlines</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-plus"></i> Add New Task</h2>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label class="form-label" for="task-title">Task Title</label>
+                        <input type="text" id="task-title" class="form-input" placeholder="E.g., Complete Math Assignment">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="task-description">Description</label>
+                        <textarea id="task-description" class="form-textarea" placeholder="Add details about your task"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="task-deadline">Deadline</label>
+                            <input type="date" id="task-deadline" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="task-priority">Priority</label>
+                            <select id="task-priority" class="form-select">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="task-category">Category</label>
+                        <select id="task-category" class="form-select">
+                            <option value="homework">Homework</option>
+                            <option value="exam">Exam Preparation</option>
+                            <option value="project">Project</option>
+                            <option value="reading">Reading</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Add Task</button>
+                </form>
+            </div>
+            
+            <div class="task-list" id="tasks-container">
+                <!-- Tasks will be added here dynamically -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Calendar Tab -->
+    <section id="calendar" class="tab-content">
+        <div class="container">
+            <div class="calendar">
+                <div class="calendar-main">
+                    <div class="calendar-header">
+                        <h2 class="card-title"><i class="fas fa-calendar"></i> Study Calendar</h2>
+                        <div>
+                            <button id="prev-month" class="btn"><i class="fas fa-chevron-left"></i></button>
+                            <span id="current-month" style="margin: 0 1rem; font-weight: 600;">October 2023</span>
+                            <button id="next-month" class="btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-days">
+                        <!-- Calendar days will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="calendar-sidebar">
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-plus"></i> Add Event</h2>
+                        <form id="event-form">
+                            <div class="form-group">
+                                <label class="form-label" for="event-title">Event Title</label>
+                                <input type="text" id="event-title" class="form-input" placeholder="Study session, exam, etc.">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="event-date">Date</label>
+                                <input type="date" id="event-date" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="event-description">Description</label>
+                                <textarea id="event-description" class="form-textarea" placeholder="Add event details"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-block">Add Event</button>
+                        </form>
+                    </div>
+                    
+                    <div class="calendar-events">
+                        <h2 class="card-title"><i class="fas fa-list"></i> Upcoming Events</h2>
+                        <div id="events-list">
+                            <div class="empty-state">
+                                <i class="far fa-calendar-check"></i>
+                                <p>No upcoming events</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Calendar Task Modal -->
+    <div id="calendar-task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-date-title">Tasks for Date</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="date-tasks" id="date-tasks-list">
+                <!-- Tasks for selected date will appear here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Resources Tab -->
+    <section id="resources" class="tab-content">
+        <div class="container">
+            <h2 class="card-title"><i class="fas fa-book"></i> Study Resources</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--gray);">Access helpful resources to enhance your learning experience.</p>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="resource-title">Programming</div>
+                    <div class="resource-desc">Learn to code with these excellent programming resources and tutorials.</div>
+                    <div class="resource-links">
+                        <a href="https://www.freecodecamp.org/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> FreeCodeCamp
+                        </a>
+                        <a href="https://www.codecademy.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Codecademy
+                        </a>
+                        <a href="https://www.w3schools.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> W3Schools
+                        </a>
+                        <a href="https://www.udemy.com/courses/development/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Udemy Programming Courses
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-brain"></i></div>
+                    <div class="resource-title">Aptitude & Reasoning</div>
+                    <div class="resource-desc">Prepare for competitive exams and improve your logical reasoning skills.</div>
+                    <div class="resource-links">
+                        <a href="https://www.indiabix.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> IndiaBIX
+                        </a>
+                        <a href="https://www.aptitude-test.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Aptitude Test
+                        </a>
+                        <a href="https://www.hitbullseye.com/quant.php" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Quantitative Aptitude
+                        </a>
+                        <a href="https://www.khanacademy.org/math" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Khan Academy Math
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-globe"></i></div>
+                    <div class="resource-title">General Knowledge</div>
+                    <div class="resource-desc">Expand your knowledge about the world with these resources.</div>
+                    <div class="resource-links">
+                        <a href="https://www.britannica.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Encyclopedia Britannica
+                        </a>
+                        <a href="https://www.gktoday.in/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> GK Today
+                        </a>
+                        <a href="https://www.currentaffairs.org/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Current Affairs
+                        </a>
+                        <a href="https://www.nationalgeographic.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> National Geographic
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-video"></i></div>
+                    <div class="resource-title">Video Tutorials</div>
+                    <div class="resource-desc">Learn through high-quality video tutorials on various subjects.</div>
+                    <div class="resource-links">
+                        <a href="https://www.khanacademy.org/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Khan Academy
+                        </a>
+                        <a href="https://www.youtube.com/education" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> YouTube Education
+                        </a>
+                        <a href="https://www.coursera.org/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Coursera
+                        </a>
+                        <a href="https://www.ted.com/talks" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> TED Talks
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-tools"></i></div>
+                    <div class="resource-title">Study Tools</div>
+                    <div class="resource-desc">Useful online tools to enhance your study sessions and productivity.</div>
+                    <div class="resource-links">
+                        <a href="https://quizlet.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Quizlet
+                        </a>
+                        <a href="https://www.grammarly.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Grammarly
+                        </a>
+                        <a href="https://www.wolframalpha.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Wolfram Alpha
+                        </a>
+                        <a href="https://www.zotero.org/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Zotero
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-users"></i></div>
+                    <div class="resource-title">Study Communities</div>
+                    <div class="resource-desc">Connect with other learners and join study groups for collaborative learning.</div>
+                    <div class="resource-links">
+                        <a href="https://www.reddit.com/r/GetStudying/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> GetStudying Subreddit
+                        </a>
+                        <a href="https://discord.gg/studytogether" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Study Together Discord
+                        </a>
+                        <a href="https://www.studyverse.org/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> StudyVerse
+                        </a>
+                        <a href="https://www.cram.com/" target="_blank" class="resource-link">
+                            <i class="fas fa-external-link-alt"></i> Cram Flashcards
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Settings Tab -->
+    <section id="settings" class="tab-content">
+        <div class="container">
+            <h2 class="card-title"><i class="fas fa-cog"></i> Settings</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--gray);">Customize your StudySmart Planner experience.</p>
+            
+            <div class="settings-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-bell"></i> Notifications</h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-title">Reminder Preferences</div>
+                        
+                        <div class="setting-item">
+                            <span>Task reminders</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="task-reminders" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <span>Deadline alerts</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="deadline-alerts" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <span>Daily study goals</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="daily-goals">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <span>Weekly progress reports</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="weekly-reports" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <div class="setting-title">Notification Timing</div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="reminder-time">Default Reminder Time</label>
+                            <select id="reminder-time" class="form-select">
+                                <option value="15">15 minutes before</option>
+                                <option value="30" selected>30 minutes before</option>
+                                <option value="60">1 hour before</option>
+                                <option value="120">2 hours before</option>
+                                <option value="1440">1 day before</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-palette"></i> Appearance</h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-title">Theme & Display</div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="theme-select">Theme</label>
+                            <select id="theme-select" class="form-select">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto (System)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="font-size">Font Size</label>
+                            <select id="font-size" class="form-select">
+                                <option value="small">Small</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="large">Large</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <span>Compact view</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="compact-view">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <span>Show completed tasks</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="show-completed" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <div class="setting-title">Data Management</div>
+                        
+                        <div class="form-group">
+                            <button class="btn btn-block" style="background-color: var(--gray); margin-bottom: 0.5rem;" id="export-data">Export Data</button>
+                            <button class="btn btn-block" style="background-color: var(--danger);" id="clear-data">Clear All Data</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>StudySmart Planner &copy; 2025 | Designed for Students</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
